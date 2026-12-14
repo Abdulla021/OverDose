@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OD - OverDose Record Label</title>
+<meta name="claude:search" content="Website for OD - OverDose Record Label (OD), a record label and artist collective for trap, hip-hop, boom bap, synth wave and R&B. Separate pages for home, music, artists, shows, merch and account sign-in, a sliding-pill navbar, spinning vinyl logos, a fixed radio player bar that plays synthesized beats, a countdown to the next show, artist genre filters, newsletter signup, demo submission form and add-to-calendar links.">
+<link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Barlow+Semi+Condensed:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ececec;--ink:#111;--mut:#111b;--line:#1112;--acc:#4d4d4d;--acc2:#9a9a9a;--on:#fff;--card:#fff;--disp:'Syncopate','Arial Black',Impact,sans-serif;--txt:'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a0a0a;--ink:#f2f2f2;--mut:#f2f2f2b8;--line:#f2f2f228;--acc:#d6d6d6;--acc2:#7a7a7a;--on:#0a0a0a;--card:#161616}}
+:root[data-theme="dark"]{--bg:#0a0a0a;--ink:#f2f2f2;--mut:#f2f2f2b8;--line:#f2f2f228;--acc:#d6d6d6;--acc2:#7a7a7a;--on:#0a0a0a;--card:#161616}
+*,*::before,*::after{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:calc(96px + env(safe-area-inset-top,0px))}
+body{background-color:var(--bg);background-image:radial-gradient(var(--line) 1px,transparent 1px);background-size:18px 18px;color:var(--ink);font:16px/1.6 var(--txt);overflow-x:hidden;padding-bottom:96px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+a{color:inherit;text-decoration:none}button,input,select{font:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.mic{font-size:12px;letter-spacing:.05em;color:var(--mut);line-height:1.3}
+section{position:relative;padding:clamp(64px,10vw,120px) clamp(18px,5vw,64px)}
+.wrap{max-width:1240px;margin:auto}
+.reg::before{content:"+";position:absolute;top:14px;left:14px;font:300 22px/1 var(--txt);opacity:.6}
+h2{font:700 clamp(24px,4.8vw,62px)/1.05 var(--disp);letter-spacing:-.04em}
+.pg{animation:pgin .6s cubic-bezier(.2,.9,.2,1)}
+@keyframes pgin{from{opacity:0;transform:translateY(16px)}}
+/* nav */
+.nav{position:fixed;z-index:50;top:calc(12px + env(safe-area-inset-top,0px));left:0;right:0;margin-inline:auto;width:min(1100px,calc(100% - 24px));display:flex;align-items:center;justify-content:space-between;gap:12px;padding:7px 7px 7px 14px;border:1px solid var(--ink);border-radius:99px;box-shadow:4px 4px 0 var(--acc)}
+.nav::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px) saturate(1.5)}
+.logo,.tools{position:relative;z-index:2;display:flex;align-items:center;gap:10px}
+.logo{font:700 15px var(--disp)}.logo small{display:block;font:400 11px var(--txt);color:var(--mut)}
+.lg{width:36px;height:36px;border-radius:50%;display:flex;gap:2px;align-items:center;justify-content:center;background:var(--acc);transition:transform .6s cubic-bezier(.7,0,.2,1)}
+.logo:hover .lg{transform:rotate(180deg)}
+.lg i,.eqs i{width:3px;height:14px;background:var(--on);border-radius:2px;animation:eq 1s ease-in-out infinite alternate}
+.lg i:nth-child(2){animation-delay:-.3s}.lg i:nth-child(3){animation-delay:-.6s}.lg i:nth-child(4){animation-delay:-.15s}
+@keyframes eq{from{transform:scaleY(.25)}to{transform:scaleY(1.5)}}
+.links{position:relative;z-index:1;display:flex}
+.links a{position:relative;z-index:1;padding:10px 14px;border-radius:99px;font-size:14px;font-weight:500;transition:color .3s}
+.pill{position:absolute;top:0;left:0;height:100%;border-radius:99px;background:var(--ink);opacity:0;transition:transform .45s cubic-bezier(.7,0,.2,1),width .45s cubic-bezier(.7,0,.2,1),opacity .3s}
+.links a:hover,.links a.on{color:var(--bg)}
+.cart{display:flex;gap:6px;align-items:center;padding:7px 14px;border:1px solid var(--ink);border-radius:99px;font-size:14px;font-weight:500;transition:.3s}
+.cart:hover{background:var(--acc);color:var(--on);border-color:var(--acc)}
+.ib{width:38px;height:38px;border-radius:50%;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;font-size:17px;display:grid;place-items:center;transition:.3s}
+.ib:hover{background:var(--acc);color:var(--on);border-color:var(--acc);transform:rotate(90deg)}
+.burger,.burger span{display:none}
+.burger span{width:16px;height:2px;background:currentColor;box-shadow:0 5px currentColor,0 -5px currentColor;transition:.3s}
+.nav.open .burger span{box-shadow:none;transform:rotate(45deg)}
+/* hero */
+.hero{min-height:calc(100svh - 96px);display:flex;align-items:flex-end;padding-top:150px;padding-bottom:0;overflow:hidden}
+.hw{position:relative;z-index:1;width:100%;display:flex;flex-direction:column;gap:20px}
+.lead{max-width:480px;font-size:18px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.b{display:inline-flex;align-items:center;gap:10px;padding:13px 24px;border:1px solid var(--ink);border-radius:99px;font-weight:600;cursor:pointer;background:var(--ink);color:var(--bg);transition:.3s}
+.b:hover:not(:disabled){background:var(--acc);border-color:var(--acc);color:var(--on);transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--ink)}
+.b.o{background:transparent;color:var(--ink)}.b:disabled{opacity:.45;cursor:not-allowed}
+.h1{display:flex;font:700 clamp(80px,34vw,520px)/.9 var(--disp);letter-spacing:-.05em;margin-top:6px}
+.h1 span{display:inline-block;animation:up 1.1s cubic-bezier(.2,.9,.2,1) both;animation-delay:calc(var(--i)*.09s + .15s);transition:color .3s;cursor:default}
+.h1 span:hover{color:var(--acc)}.h1 span:nth-child(2){color:transparent;-webkit-text-stroke:2px var(--ink)}
+@keyframes up{from{transform:translateY(110%) rotate(8deg);opacity:0}}
+.eqb{display:flex;align-items:flex-end;gap:3px;height:56px;border-top:1px solid var(--ink)}
+.eqb i{flex:1;height:100%;background:var(--ink);transform-origin:bottom;animation:eqb var(--t) ease-in-out infinite alternate;animation-delay:var(--d)}
+.eqb i:nth-child(5n){background:var(--acc)}
+@keyframes eqb{from{transform:scaleY(.06)}to{transform:scaleY(1)}}
+.fl{position:absolute;z-index:0;pointer-events:none;will-change:transform}
+.ob{animation:spin 12s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.vinyl{position:relative;width:clamp(110px,17vw,230px);aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle,#080808 0 2px,#2a2a2a 2px 4px);border:1px solid var(--ink);display:grid;place-items:center;animation-duration:5s}
+.vinyl::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(transparent,#fff3 8%,transparent 22%,transparent 50%,#fff3 58%,transparent 72%)}
+.vinyl b{width:34%;aspect-ratio:1;border-radius:50%;background:var(--acc);border:5px solid #080808;display:grid;place-items:center}
+.badge{width:clamp(100px,13vw,150px);fill:var(--ink)}.badge text{font:600 8.5px var(--txt);letter-spacing:.2em}
+.tri{width:44px;height:44px;background:var(--acc2);clip-path:polygon(0 0,100% 50%,0 100%);animation-duration:9s}
+.ring{width:130px;height:130px;border:1px dashed var(--ink);border-radius:50%;animation-duration:24s;animation-direction:reverse}
+.chip{border:1px solid var(--ink);background:var(--bg);padding:6px 12px;border-radius:99px;font-size:13px;display:flex;gap:8px;align-items:center;animation:flt 4s ease-in-out infinite alternate}
+.chip i{width:7px;height:7px;border-radius:50%;background:var(--acc)}
+@keyframes flt{to{transform:translateY(-16px) rotate(-4deg)}}
+.mq{background:var(--acc);color:var(--on);overflow:hidden;white-space:nowrap}
+.mq span{display:inline-block;padding:14px 0;font:700 clamp(18px,3vw,30px) var(--disp);letter-spacing:-.02em;animation:mq 40s linear infinite}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* content */
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:40px}
+.two{display:grid;grid-template-columns:1.3fr 1fr;gap:clamp(28px,6vw,90px);align-items:start}
+.big{font-size:clamp(20px,2.6vw,30px);line-height:1.3;font-weight:500;margin-top:20px;max-width:32ch}
+.st{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--ink);background:var(--card)}
+.st div{padding:22px 18px;border:.5px solid var(--ink)}
+.st b{display:block;font:700 clamp(30px,4.6vw,52px)/1 var(--disp);letter-spacing:-.05em}.st b[data-s]::after{content:attr(data-s);color:var(--acc)}
+.tz{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px;margin-top:clamp(40px,6vw,80px)}
+.tz a{display:block;padding:26px;border:1px solid var(--ink);background:var(--card);transition:.3s}
+.tz a:hover{background:var(--ink);color:var(--bg);transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--acc)}
+.tz h3{font:700 clamp(18px,2.4vw,26px)/1.1 var(--disp);letter-spacing:-.04em;margin:12px 0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:22px}
+.card{position:relative;background:var(--card);border:1px solid var(--ink);padding:12px 12px 18px;transition:box-shadow .3s}
+.card:hover{box-shadow:7px 7px 0 var(--acc)}
+.cv{position:relative;aspect-ratio:1;border:1px solid var(--ink);background:var(--c)}
+.cv svg{width:100%;height:100%;display:block}
+.cv rect,.cv .o{transform-box:fill-box;transform-origin:left}.cv .o{transform-origin:center}
+.pl .cv rect{animation:bar .8s ease-in-out infinite alternate}.pl .cv rect:nth-child(odd){animation-delay:-.4s}.pl .cv .o{animation:spin 4s linear infinite}
+@keyframes bar{to{transform:scaleX(.25)}}
+.lbl{position:absolute;left:12px;bottom:10px;font:700 26px var(--disp);color:#0a0a0a;letter-spacing:-.04em}
+.ct{display:flex;justify-content:space-between;margin:12px 0 4px}
+.card h3{font:700 15px/1.25 var(--disp);letter-spacing:-.03em;padding-right:54px}
+.card p{margin-top:4px}.card .add{margin-top:14px;padding:9px 18px}
+.play{position:absolute;right:12px;bottom:16px;width:42px;height:42px;border-radius:50%;border:0;background:var(--acc);color:var(--on);cursor:pointer;font-size:13px;transition:transform .3s}
+.play:hover{transform:scale(1.15) rotate(-8deg)}
+
+.row{display:grid;grid-template-columns:90px 1fr 1fr auto;gap:16px;align-items:center;padding:18px 4px;border-bottom:1px solid var(--ink)}
+.row b{font:700 17px var(--disp);letter-spacing:-.04em}.row span:nth-child(2){font-size:20px;font-weight:600}
+.fm{border:1px solid var(--ink);background:var(--card);padding:22px;box-shadow:6px 6px 0 var(--acc)}
+.tabs{display:flex;gap:8px;margin-bottom:20px}.tabs button{flex:1;padding:10px;border:1px solid var(--ink);border-radius:99px;background:transparent;color:var(--ink);font-weight:600;cursor:pointer}
+.tabs button.on{background:var(--ink);color:var(--bg)}
+form{display:grid;gap:14px}label{display:grid;gap:6px;font-size:13px;color:var(--mut)}
+input,select{padding:12px 14px;border:1px solid var(--ink);border-radius:10px;background:var(--bg);color:var(--ink)}
+.ft{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:26px clamp(18px,5vw,64px);border-top:1px solid var(--ink)}
+.ft button{background:none;border:0;color:var(--mut);cursor:pointer;font-size:12px}
+.code{width:150px;height:30px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 5px,transparent 5px 9px,var(--ink) 9px 12px,transparent 12px 14px)}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .8s,transform .8s cubic-bezier(.2,.9,.2,1)}.rv.in{opacity:1;transform:none}
+.lgb{font:700 12px var(--txt);letter-spacing:.04em}.lgb:hover{transform:none}
+.ci{display:grid;grid-template-columns:1fr auto 70px auto;gap:16px;align-items:center;padding:16px 4px;border-bottom:1px solid var(--ink)}
+.ci h3{font:700 15px/1.25 var(--disp);letter-spacing:-.03em}
+.q{display:inline-flex;align-items:center;border:1px solid var(--ink);border-radius:99px}.q button{width:34px;height:34px;border:0;background:none;color:var(--ink);cursor:pointer;font-size:18px}.q span{min-width:26px;text-align:center}
+.x{background:none;border:0;color:var(--mut);cursor:pointer;font-size:22px}
+.sum{max-width:420px;margin:28px 0 0 auto}
+.tot{display:flex;justify-content:space-between;gap:12px;padding:6px 0}.tot.g{font:700 18px var(--disp);border-top:1px solid var(--ink);margin-top:10px;padding-top:14px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));border:1px solid var(--ink);background:var(--card);margin:26px 0}.facts div{padding:14px;border:.5px solid var(--ink)}.facts b{display:block;font-size:17px}
+.tier{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}.tier input{width:72px}
+.bk{display:inline-block;margin-bottom:28px}
+.tag{display:inline-block;border:1px solid var(--ink);border-radius:99px;padding:2px 12px;font-size:13px;margin:8px 6px 0 0}
+@media(max-width:700px){.ci{grid-template-columns:1fr auto}}
+.cv img{width:100%;height:100%;object-fit:cover;display:block}
+.card.pl{box-shadow:7px 7px 0 var(--acc)}
+.toast{position:fixed;z-index:80;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));max-width:calc(100vw - 24px);transform:translate(-50%,20px);opacity:0;pointer-events:none;transition:.3s;background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:99px;font-weight:600;font-size:14px}
+.toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}.toast a{text-decoration:underline;margin-left:10px}
+/* thank-you page: QR tickets + email previews */
+.tkt .cv{background:#fff}.tkt .cv img{object-fit:contain}
+.tkt code{font:600 13px/1.3 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.04em}
+.pv-m summary{cursor:pointer;margin-top:18px}.pv-m iframe{display:block;width:100%;height:640px;margin-top:10px;border:1px solid var(--ink);background:#ececec}
+/* player bar */
+.pbar{position:fixed;z-index:70;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:12px clamp(14px,4vw,56px) calc(12px + env(safe-area-inset-bottom,0px));background:#080808;color:#f2f2f2;border-top:1px solid #f2f2f233}
+.trk{position:absolute;left:0;right:0;top:-1px;height:3px;background:repeating-linear-gradient(90deg,#f2f2f255 0 1px,transparent 1px 8px)}.trk b{display:block;height:100%;width:0;background:var(--acc)}
+.pl-l{display:flex;align-items:center;gap:12px;min-width:0}.pl-l div{min-width:0}
+.pl-l b,.pl-l span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pl-l b{font:700 13px var(--disp);letter-spacing:-.02em}.pl-l span{font-size:13px;color:#f2f2f2b0}
+.pmark{width:42px;flex:none;color:var(--acc)}.on .pmark{animation:spin 4s linear infinite}
+.pl-c{display:flex;align-items:center;gap:18px}
+.pbar button{border:0;background:none;color:#f2f2f2;cursor:pointer;display:grid;place-items:center;transition:transform .2s}
+.pbar button:hover{transform:scale(1.15)}
+.pbar svg{width:20px;height:20px;fill:currentColor;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+#pp{width:48px;height:48px;border-radius:50%;background:#f2f2f2;color:#080808}#pp svg{width:20px;height:20px}
+.pv{display:flex;align-items:center;gap:10px;justify-content:flex-end}.pv svg{fill:none;width:20px}
+#vol{width:min(100%,96px);accent-color:#f2f2f2}
+.eqs{display:flex;gap:2px;align-items:center;height:22px}.eqs i{height:12px;background:var(--acc);animation-play-state:paused}.on .eqs i{animation-play-state:running}
+.eqs i:nth-child(2){animation-delay:-.4s}.eqs i:nth-child(3){animation-delay:-.7s}
+@media(max-width:1040px){
+.links{position:fixed;inset:0;flex-direction:column;justify-content:center;padding:0 9vw;background:var(--bg);clip-path:circle(0 at calc(100% - 38px) 38px);transition:clip-path .7s cubic-bezier(.7,0,.2,1);pointer-events:none}
+.nav.open .links{clip-path:circle(150% at calc(100% - 38px) 38px);pointer-events:auto}
+.links a{font:700 clamp(26px,8.5vw,52px)/1.2 var(--disp);letter-spacing:-.03em;padding:6px 0}
+.links a:hover,.links a.on{color:var(--acc)}.pill{display:none}.burger,.burger span{display:grid}
+.two{grid-template-columns:1fr}.fl.hm{display:none}
+.row{grid-template-columns:70px 1fr auto}.row .mic{display:none}
+}
+@media(max-width:700px){.pbar{grid-template-columns:1fr auto}.pv{display:none}.logo small{display:none}.pl-c{gap:12px}}
+/* extras */
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:-14px 0 30px}.chips button{padding:7px 16px;border:1px solid var(--ink);border-radius:99px;background:transparent;color:var(--ink);font-weight:600;font-size:14px;cursor:pointer;transition:.3s}.chips button:hover{background:var(--acc);color:var(--on);border-color:var(--acc)}.chips button.on{background:var(--ink);color:var(--bg)}
+.cd{display:flex;gap:16px;margin-top:16px}.cd b{display:block;font:700 clamp(24px,3.4vw,38px)/1 var(--disp);letter-spacing:-.05em}
+.sig{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:clamp(40px,6vw,80px)}.sig h3{font:700 clamp(18px,2.4vw,26px)/1.1 var(--disp);letter-spacing:-.04em;margin:10px 0 6px}
+.soc{display:flex;gap:16px;flex-wrap:wrap}.soc a{font-size:13px;color:var(--mut);transition:color .3s}.soc a:hover{color:var(--ink)}
+.row{transition:background .3s}.row:hover{background:color-mix(in srgb,var(--card) 70%,transparent)}.mq:hover span{animation-play-state:paused}
+@media(max-width:800px){.sig{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <a class="logo" href="#home" aria-label="OD home"><span class="lg"><i></i><i></i><i></i><i></i></span><span>OD<small>overdose record label</small></span></a>
+  <nav class="links" aria-label="Main"><span class="pill"></span>
+    <a href="#home">Home</a><a href="#music">Music</a><a href="#artists">Artists</a><a href="#shows">Shows</a><a href="#merch">Merch</a><a href="#account">Account</a></nav>
+  <div class="tools"><a class="cart" href="#cart" aria-label="Cart">Cart <b id="cc">0</b></a>
+    <button class="ib lgb" id="lang" aria-label="Switch language">HU</button>
+    <button class="ib" id="th" aria-label="Toggle light and dark theme">◐</button>
+    <button class="ib burger" id="bg" aria-label="Menu" aria-expanded="false"><span></span></button></div>
+</header>
+
+<main>
+<div class="pg" id="v-home">
+  <section class="hero reg">
+    <div aria-hidden="true">
+      <div class="fl" data-d="34" style="right:8%;top:16%"><div class="ob vinyl"><b></b></div></div>
+      <div class="fl" data-d="-22" style="left:6%;top:24%"><svg class="ob badge" viewBox="0 0 120 120"><defs><path id="cp" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><text><textPath href="#cp" textLength="284" lengthAdjust="spacing">OD - OVERDOSE RECORD LABEL + OVERDOSE +</textPath></text><circle cx="60" cy="60" r="7"/></svg></div>
+      <div class="fl hm" data-d="46" style="left:38%;top:14%"><div class="ob tri"></div></div>
+      <div class="fl hm" data-d="22" style="right:30%;top:52%"><div class="chip"><i></i>on air 24/7</div></div>
+      <div class="fl hm" data-d="-30" style="left:20%;top:50%"><div class="ob ring"></div></div>
+    </div>
+    <div class="hw">
+      <p class="mic">OD - OverDose Record Label / label + collective</p>
+      <p class="lead">An artist-run label for trap, hip-hop, boom bap, synth wave and R&amp;B. Hit play on the radio below and walk in.</p>
+      <div class="cta"><a class="b" href="#music">Hear the music</a><a class="b o" href="#shows">See shows</a></div>
+      <h1 class="h1" aria-label="OD, OverDose Record Label"><span>O</span><span>D</span></h1>
+      <div class="eqb" id="eq" aria-hidden="true"></div>
+    </div>
+  </section>
+  <div class="mq" aria-hidden="true"><span id="mq">TRAP /// HIP-HOP /// BOOM BAP /// SYNTH WAVE /// R&amp;B ///&nbsp;</span></div>
+  <section class="reg"><div class="wrap">
+    <div class="two"><div><p class="mic rv">the collective</p><h2 class="rv" style="margin-top:14px">Run by artists,<br>for artists.</h2><p class="big rv">We sign sounds, not trends. Producers, rappers and singers share one studio, one stage and one catalogue.</p></div>
+    <div class="st rv"><div><b data-n="8">0</b><span class="mic">artists</span></div><div><b data-n="48" data-s="+">0</b><span class="mic">releases</span></div><div><b data-n="60" data-s="+">0</b><span class="mic">shows a year</span></div><div><b data-n="5">0</b><span class="mic">core sounds</span></div></div></div>
+    <div class="tz"><a class="rv" href="#event-0"><span class="mic">next show</span><h3>12 Feb, Kingston</h3><p>Yard Hall. Tickets are open.</p><div class="cd" id="cd"></div></a><a class="rv" href="#merch"><span class="mic">merch</span><h3>Winter drop is live</h3><p>Tees, hoodies, vinyl and tape.</p></a></div>
+    <div class="sig" id="ex"></div>
+  </div></section>
+</div>
+
+<div class="pg" id="v-music" hidden><section class="reg"><div class="wrap">
+  <div class="sh"><h2>The music</h2><p class="mic">one track per sound / press play to cue the radio</p></div>
+  <div class="grid" id="rg"></div></div></section></div>
+
+<div class="pg" id="v-artists" hidden><section class="reg"><div class="wrap">
+  <div class="sh"><h2>Artists</h2><p class="mic">the people behind the sound / press play to hear a track</p></div>
+  <div class="chips" id="af" role="group" aria-label="Filter by sound"></div>
+  <div class="grid" id="ag"></div></div></section></div>
+
+<div class="pg" id="v-shows" hidden><section class="reg"><div class="wrap">
+  <div class="sh"><h2>Shows</h2><p class="mic">2027 tour dates / all ages unless noted</p></div>
+  <div id="sl"></div></div></section></div>
+
+<div class="pg" id="v-merch" hidden><section class="reg"><div class="wrap">
+  <div class="sh"><h2>Merch</h2><p class="mic">ships worldwide / demo store, no real checkout</p></div>
+  <div class="grid" id="mg"></div></div></section></div>
+
+<div class="pg" id="v-account" hidden><section class="reg"><div class="wrap two" id="ac"></div></section></div>
+<div class="pg" id="v-event" hidden><section class="reg"><div class="wrap" id="ev"></div></section></div>
+<div class="pg" id="v-cart" hidden><section class="reg"><div class="wrap" id="ct"></div></section></div>
+<div class="pg" id="v-checkout" hidden><section class="reg"><div class="wrap" id="co"></div></section></div>
+</main>
+
+<footer class="ft"><div class="code" aria-hidden="true"></div><div class="soc"><a href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a><a href="https://youtube.com/" target="_blank" rel="noopener">YouTube</a><a href="https://soundcloud.com/" target="_blank" rel="noopener">SoundCloud</a></div><p class="mic">© 2026 OD - OverDose Record Label / all signals reserved</p><button id="up">back to top ↑</button></footer>
+
+<div class="pbar" id="pbar" role="region" aria-label="OD Radio player">
+  <div class="trk" aria-hidden="true"><b></b></div>
+  <div class="pl-l"><svg class="pmark" viewBox="0 0 40 40" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="20" cy="20" r="18" stroke-width="2"/><circle cx="20" cy="20" r="11" stroke-width="1.2" stroke-dasharray="2 3"/><circle cx="20" cy="20" r="3" fill="currentColor"/></svg><div><b id="pt">OD Radio</b><span id="ps">Live stream / press play</span></div><div class="eqs" aria-hidden="true"><i></i><i></i><i></i></div></div>
+  <div class="pl-c"><button id="pv" aria-label="Previous track"><svg viewBox="0 0 24 24"><path d="M7 5v14M18 5v14L9 12z"/></svg></button><button id="pp" aria-label="Play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button><button id="pn" aria-label="Next track"><svg viewBox="0 0 24 24"><path d="M17 5v14M6 5v14l11-7z"/></svg></button><button id="ps2" aria-label="Stop"><svg viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></svg></button></div>
+  <div class="pv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 0 1 0 6"/></svg><input type="range" id="vol" min="0" max="100" value="70" aria-label="Volume"></div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4.4.1/dist/email.min.js" defer></script>
+<script>
+/* ===== EMAIL SETUP (EmailJS, free) =====
+   A browser cannot send email on its own, so the site hands the email to EmailJS.
+   1. Make a free account at emailjs.com and connect an email service (Gmail works). Copy its Service ID.
+   2. Create ONE template. Set  To Email: {{to_email}}   Subject: {{subject}}   Content (code editor): {{{html}}}
+      (three curly braces around html, that is what lets the email design through)
+   3. Copy the Template ID, and your Public Key (Account page).
+   4. Paste the three values below.
+   Until then the thank-you page shows an on-page preview of the emails instead of sending them.
+   The free plan is 200 emails a month. Card numbers are never sent anywhere, only the last 4 digits go on the receipt. */
+const MAIL={pub:'',svc:'',tpl:''};
+const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelectorAll(s)];
+$('#th').onclick=()=>{const d=document.documentElement,c=d.dataset.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');d.dataset.theme=c==='dark'?'light':'dark'};
+/* language (EN / HU) */
+let lang='en';try{lang=localStorage.getItem('od-lang')||(/^hu/i.test(navigator.language)?'hu':'en')}catch(e){}
+const L=(e,h)=>lang==='hu'?h:e;
+const HU={"Home":"Kezdőlap","Music":"Zene","Artists":"Előadók","Shows":"Koncertek","Merch":"Merch","Account":"Fiók","Cart":"Kosár","Main":"Főmenü","Menu":"Menü","Switch language":"Nyelv váltása","Toggle light and dark theme":"Világos / sötét téma","Previous track":"Előző szám","Next track":"Következő szám","Stop":"Leállítás","Filter by sound":"Szűrés stílus szerint","Volume":"Hangerő",
+"OD - OverDose Record Label / label + collective":"OD - OverDose Record Label / kiadó + kollektíva",
+"An artist-run label for trap, hip-hop, boom bap, synth wave and R&B. Hit play on the radio below and walk in.":"Előadók által vezetett kiadó trapnek, hip-hopnak, boom bapnek, synth wave-nek és R&B-nek. Nyomj play-t a rádión lent, és lépj be.",
+"Hear the music":"Hallgasd meg a zenét","See shows":"Koncertek","on air 24/7":"adásban 0–24","the collective":"a kollektíva","Run by artists,":"Előadóktól,","for artists.":"előadóknak.",
+"We sign sounds, not trends. Producers, rappers and singers share one studio, one stage and one catalogue.":"Hangzásokat szerződtetünk, nem trendeket. Producerek, rapperek és énekesek osztoznak egy stúdión, egy színpadon és egy katalóguson.",
+"artists":"előadó","releases":"megjelenés","shows a year":"koncert évente","core sounds":"alapstílus","next show":"következő koncert","12 Feb, Kingston":"Feb 12., Kingston","Yard Hall. Tickets are open.":"Yard Hall. Már kaphatók a jegyek.","Winter drop is live":"Megjött a téli kollekció","Tees, hoodies, vinyl and tape.":"Pólók, pulóverek, bakelit és kazetta.",
+"The music":"A zene","one track per sound / press play to cue the radio":"egy szám stílusonként / nyomj play-t a rádióhoz",
+"the people behind the sound / press play to hear a track":"a hangzás mögötti emberek / nyomj play-t egy szám meghallgatásához",
+"2027 tour dates / all ages unless noted":"2027-es turnéállomások / korhatár nélkül, ha nincs jelezve",
+"ships worldwide / demo store, no real checkout":"szállítás világszerte / demó bolt, nincs valódi fizetés",
+"members":"tagok","Join the":"Csatlakozz a","collective":"kollektívához","Members get early tickets, merch drops and a direct line to send us demos.":"A tagok korai jegyeket, merch dropokat és közvetlen csatornát kapnak demók küldéséhez.",
+"Log in":"Belépés","Register":"Regisztráció","Email":"E-mail","Password":"Jelszó","Name":"Név","Create account":"Fiók létrehozása",
+"© 2026 OD - OverDose Record Label / all signals reserved":"© 2026 OD - OverDose Record Label / minden jel fenntartva","back to top ↑":"vissza a tetejére ↑"};
+const ST=new WeakMap();
+const walk=(r=document.body)=>{const w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){if(n.parentNode.closest('script,style'))continue;const o=ST.has(n)?ST.get(n):(ST.set(n,n.data),n.data),k=o.trim(),h=lang==='hu'&&HU[k];n.data=h?o.replace(k,()=>h):o}
+$$('[aria-label]:not(#pp)',r).forEach(e=>{const o=e.dataset.ol??=e.getAttribute('aria-label'),h=lang==='hu'&&HU[o];e.setAttribute('aria-label',h||o)})};
+/* data */
+const TR=[
+{n:"Midnight Transit",a:"Nine Mile",g:"Trap",bpm:140,k:"x..x....x.x.....",s:"........x.......",h:"x.xxx.xxx.xxx.xx",m:[29,0,0,29,0,0,0,0,32,0,29,0,0,0,0,0],w:"sine",l:3,v:.55},
+{n:"Concrete Gospel",a:"Ras Cipher",g:"Hip-Hop",bpm:92,k:"x.....x...x.x...",s:"....x.......x...",h:"x.x.x.x.x.x.x.xx",m:[36,0,0,0,0,0,36,0,0,0,39,0,41,0,0,0],w:"sine",l:3,v:.5},
+{n:"Dusty Fingers",a:"Dubplate Zero",g:"Boom Bap",bpm:88,k:"x....x..x.x.....",s:"....x.......x...",h:"x.x.x.x.x.x.x.x.",m:[31,0,0,0,0,0,31,0,34,0,0,0,29,0,0,0],w:"triangle",l:3,v:.5,sw:.2},
+{n:"Neon Parish",a:"Velvet Static",g:"Synth Wave",bpm:112,k:"x...x...x...x...",s:"....x.......x...",h:"..x...x...x...x.",m:[40,52,47,52,40,52,47,52,36,48,43,48,36,48,43,48],w:"sawtooth",l:1,v:.1},
+{n:"Slow Burn",a:"Ayo Solene",g:"R&B",bpm:74,k:"x.......x.x.....",s:"....x.......x...",h:"x.x.x.x.x.x.x.x.",m:[41,0,0,0,0,0,48,0,44,0,0,0,0,0,51,0],w:"triangle",l:4,v:.35,sw:.12}];
+const S=[
+{d:"2027-02-12",c:"Kingston",v:"Yard Hall",s:"tickets",dr:"19:00",p:25,u:["Nine Mile","Ras Cipher"],x:["Opening night of the 2027 run. Nine Mile and Ras Cipher bring the sub-bass home for one loud night in the yard.","A 2027-es turné nyitóestje. Nine Mile és Ras Cipher egy hangos estére hazahozza a sub-basst az udvarra."]},
+{d:"2027-02-27",c:"London",v:"Room 2 Basement",s:"tickets",dr:"20:00",p:30,u:["Dubplate Zero","Ayo Solene"],x:["A low-ceiling basement night of boom bap crates and slow R&B.","Alacsony mennyezetű pinceest boom bap bakelitekkel és lassú R&B-vel."]},
+{d:"2027-03-14",c:"Berlin",v:"The Annex",s:"sold out",dr:"20:00",p:28,u:["Velvet Static"],x:["Synth wave in a converted warehouse. This one is sold out.","Synth wave egy átalakított raktárban. Erre a koncertre elfogytak a jegyek."]},
+{d:"2027-04-02",c:"Lagos",v:"Terra Stage",s:"tickets",dr:"18:30",p:20,u:["Ras Cipher","Nine Mile","Ayo Solene"],x:["An open-air night on the Terra Stage with the full OD bill and a late set from OverDose.","Szabadtéri est a Terra Stage-en a teljes OD felhozatallal és az OverDose késő esti szettjével."]},
+{d:"2027-04-19",c:"Atlanta",v:"East Garage",s:"waitlist",a:18,dr:"21:00",p:25,u:["Nine Mile","Dubplate Zero"],x:["A garage show that sold out fast. Join the waitlist and we will email you if tickets come back.","Garázskoncert, amire gyorsan elfogytak a jegyek. Iratkozz fel a várólistára, és e-mailt küldünk, ha újra lesz jegy."]},
+{d:"2027-05-08",c:"Toronto",v:"Underground Social",s:"tickets",a:19,dr:"20:00",p:24,u:["Velvet Static","Ayo Solene","Ras Cipher"],x:["The last stop of the run: three acts, one long night, and the merch table open until close.","A turné utolsó állomása: három előadó, egy hosszú este, és a merch pult zárásig nyitva."]}];
+/* merch: ["name",price,"LABEL","hu name","optional image path"] */
+const M=[["Logo tee",35,"TEE","Logós póló"],["Studio hoodie",75,"HOOD","Stúdió pulóver"],["Dad cap",28,"CAP","Baseball sapka"],["Tote bag",22,"TOTE","Vászontáska"],["Vinyl, 12 inch",30,"LP","Bakelit, 12 hüvelyk"],["Cassette tape",18,"TAPE","Kazetta"]];
+const A=[
+{n:"Nine Mile",r:"Trap producer",c:"Kingston",g:"Trap",t:0,b:["Heavy 808s and patient hi-hats. Built the OD sound in a spare room.","Súlyos 808-asok és türelmes hi-hatek. Egy kis szobában építette fel az OD hangzását."]},
+{n:"Ras Cipher",r:"Rapper",c:"Atlanta",g:"Hip-Hop",t:1,b:["Sharp pen, slow flow. Writes about the block and the long way home.","Éles toll, lassú flow. A környékről és a hosszú hazaútról ír."]},
+{n:"Dubplate Zero",r:"Producer / DJ",c:"London",g:"Boom Bap",t:2,b:["Digs crates, chops samples and presses the dust back in.","Bakeliteket túr, szamplereket vág, és visszaszórja rájuk a port."]},
+{n:"Velvet Static",r:"Synth wave duo",rh:"Synth wave duó",c:"Berlin",g:"Synth Wave",t:3,b:["Analog synths, drum machines and neon after midnight.","Analóg szintik, dobgépek és neonfények éjfél után."]},
+{n:"Ayo Solene",r:"R&B vocalist",rh:"R&B énekes",c:"Lagos",g:"R&B",t:4,b:["Late-night R&B with a voice that stays in the room after the song ends.","Éjszakai R&B egy hanggal, amely a dal után is a teremben marad."]},
+{n:"Kata Moll",r:"Singer / songwriter",rh:"Énekes-dalszerző",c:"Budapest",g:"R&B",b:["Songwriter writing in Hungarian and English over soft, dark beats.","Magyarul és angolul író dalszerző lágy, sötét ritmusokra."]},
+{n:"Tomi Vox",r:"Rapper",c:"Budapest",g:"Hip-Hop",b:["Fast rhymes from the Danube side. Ciphers, festivals and basement sessions.","Gyors rímek a Duna mentéről. Cipherek, fesztiválok és pincés sessionök."]},
+{n:"Mira Vance",r:"DJ",c:"Toronto",g:"Synth Wave",b:["DJ and selector bridging synth wave, house and trap in one set.","DJ és selector, aki egy szettben köti össze a synth wave-et, a house-t és a trapet."]}];
+const COL=['#dcdcdc','#c2c2c2','#a8a8a8','#ececec','#8f8f8f'];
+const cover=i=>{const r=n=>{n=Math.sin(n+i*7.7)*1e4;return n-Math.floor(n)};let s='';for(let k=0;k<14;k++){const w=12+r(k)*70;s+=`<rect x="${(6+r(k+40)*(88-w)).toFixed(1)}" y="${6+k*6.6}" width="${w.toFixed(1)}" height="2.2"/>`}return`<svg viewBox="0 0 100 100" fill="#0a0a0a" aria-hidden="true">${s}<circle class="o" cx="${30+r(9)*40}" cy="${30+r(8)*40}" r="${14+r(7)*14}" fill="none" stroke="#0a0a0a" stroke-width="1.4"/><circle cx="${15+r(5)*70}" cy="${15+r(6)*70}" r="3.5"/></svg>`};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+/* placeholder images: pic(label, src). Give a real image path as src (5th value in M, "im" in TR/A) to replace a placeholder. */
+const PH=l=>'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><rect width="400" height="400" fill="#d6d6d6"/><g fill="#a3a3a3"><circle cx="272" cy="138" r="28"/><path d="M60 300l95-118 62 74 42-48 81 92z"/></g><text x="200" y="352" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" letter-spacing="4" fill="#6f6f6f">${esc(l)}</text></svg>`);
+const pic=(l,src)=>`<img src="${src||PH(l)}" alt="${esc(l)}" loading="lazy">`;
+let tt;const toast=m=>{const x=$('#toast');x.innerHTML=m;x.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>x.classList.remove('on'),2800)};
+/* render: music, artists, merch, shows */
+const renderMusic=()=>$('#rg').innerHTML=TR.slice(0,4).map((t,i)=>`<article class="card rv"><div class="cv">${pic(t.a.toUpperCase(),t.im)}</div><div class="mic ct"><span>${t.g}</span><span>${t.bpm} bpm</span></div><h3>${t.a}</h3><p class="mic">“${t.n}”</p><button class="play" data-i="${i}" aria-label="${L('Play','Lejátszás')} ${t.n}">▶</button></article>`).join('');
+let af='all';
+const renderArtists=()=>($('#af').innerHTML=['all',...new Set(A.map(a=>a.g))].map(g=>`<button type="button" data-g="${g}" class="${g==af?'on':''}">${g=='all'?L('All','Mind'):g}</button>`).join(''),$('#ag').innerHTML=A.filter(a=>af=='all'||a.g==af).map(a=>`<article class="card rv"><div class="cv">${pic(a.n.toUpperCase(),a.im)}</div><div class="mic ct"><span>${a.g}</span><span>${a.c}</span></div><h3>${a.n}</h3><p class="mic">${L(a.r,a.rh||a.r)}</p><p>${L(...a.b)}</p>${a.t!=null?`<button class="play" data-i="${a.t}" aria-label="${L('Play','Lejátszás')} ${TR[a.t].n}">▶</button>`:''}</article>`).join(''));
+const renderMerch=()=>$('#mg').innerHTML=M.map((m,i)=>`<article class="card rv"><div class="cv">${pic(m[2],m[4])}</div><div class="mic ct"><span>OD merch</span><span>$${m[1]}</span></div><h3>${L(m[0],m[3])}</h3><button class="add b o" data-k="m:${i}">${L('Add to cart','Kosárba')}</button></article>`).join('');
+const renderShows=()=>$('#sl').innerHTML=S.map((s,i)=>`<div class="row rv"><b>${sd(s)}</b><span>${s.c}</span><span class="mic">${s.v}</span>${s.s=='sold out'?`<button class="b o tk" disabled>${L('Sold out','Elfogyott')}</button>`:`<a class="b o tk" href="#event-${i}">${s.s=='waitlist'?L('Join waitlist','Várólista'):L('Get tickets','Jegyvásárlás')}</a>`}</div>`).join('');
+/* extras: countdown, newsletter + demo forms, genre filter, calendar link, space bar */
+const cd=()=>{const e=$('#cd');if(!e)return;const t=new Date(S[0].d+'T'+S[0].dr)-Date.now();if(t<=0){e.innerHTML='';return}const n=[Math.floor(t/864e5),Math.floor(t/36e5)%24,Math.floor(t/6e4)%60,Math.floor(t/1e3)%60],l=[L('days','nap'),L('hrs','óra'),L('min','perc'),L('sec','mp')];e.innerHTML=n.map((x,i)=>`<div><b>${String(x).padStart(2,'0')}</b><span class="mic">${l[i]}</span></div>`).join('')};
+setInterval(cd,1000);
+const renderExtras=()=>{$('#ex').innerHTML=`<form class="fm rv" id="nf"><p class="mic">${L('the signal','a jel')}</p><h3>${L('Get the drops','Értesülj a dropokról')}</h3><p>${L('New releases, tour dates and merch drops. No spam.','Új megjelenések, koncertdátumok és merch dropok. Spam nélkül.')}</p><label>${L('Email','E-mail')}<input name="email" type="email" required autocomplete="email"></label><button class="b">${L('Subscribe','Feliratkozás')}</button></form>
+<form class="fm rv" id="df"><p class="mic">${L('demos','demók')}</p><h3>${L('Send us a demo','Küldj egy demót')}</h3><p>${L('Artists welcome. Drop a link to your best three minutes.','Előadók jelentkezését várjuk. Küldd el a legjobb három percedet.')}</p><label>${L('Artist name','Előadónév')}<input name="name" required></label><label>${L('Link to your music','Link a zenédhez')}<input name="url" type="url" required placeholder="https://"></label><label>${L('Sound','Stílus')}<select name="g">${['Trap','Hip-Hop','Boom Bap','Synth Wave','R&B'].map(g=>`<option>${esc(g)}</option>`).join('')}</select></label><button class="b">${L('Send demo','Demó küldése')}</button></form>`;cd()};
+$('#ex').onsubmit=e=>{e.preventDefault();const n=e.target.id=='nf',k=n?'od-news':'od-demos',l=ld(k,[]);l.push({...Object.fromEntries(new FormData(e.target)),at:new Date().toISOString()});sv(k,l);e.target.reset();toast(n?L('You are on the list. Demo only: saved in this browser.','Felkerültél a listára. Csak demó: ebben a böngészőben van mentve.'):L('Demo received. Demo only: saved in this browser.','A demó megérkezett. Csak demó: ebben a böngészőben van mentve.'))};
+$('#af').onclick=e=>{const b=e.target.closest('[data-g]');if(!b)return;af=b.dataset.g;renderArtists();ui();obs()};
+const gcal=s=>{const p=n=>String(n).padStart(2,'0'),[h,m]=s.dr.split(':').map(Number),d=s.d.replace(/-/g,''),eh=h+3;return'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('OD: '+s.u.join(', ')+' / '+s.c)+'&dates='+d+'T'+p(h)+p(m)+'00/'+d+'T'+(eh>23?'2359':p(eh)+p(m))+'00&details='+encodeURIComponent(BR)+'&location='+encodeURIComponent(s.v+', '+s.c)};
+addEventListener('keydown',e=>{if(e.code=='Space'&&!e.target.closest('input,select,textarea,button,a')){e.preventDefault();pl?pause():play()}});
+/* cart */
+const ME=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],MH=["Jan","Feb","Már","Ápr","Máj","Jún","Júl","Aug","Szep","Okt","Nov","Dec"];
+const dt=s=>new Date(s.d+'T12:00'),fd=(s,o)=>dt(s).toLocaleDateString(lang==='hu'?'hu-HU':'en-GB',o);
+const sd=s=>{const d=dt(s);return lang==='hu'?`${MH[d.getMonth()]} ${d.getDate()}.`:`${String(d.getDate()).padStart(2,'0')} ${ME[d.getMonth()]}`};
+let cart={},done=null,evi=0;
+try{cart=JSON.parse(localStorage.getItem('od-cart'))||{}}catch(e){}
+const qty=()=>Object.values(cart).reduce((a,b)=>a+b,0);
+const save=()=>{try{localStorage.setItem('od-cart',JSON.stringify(cart))}catch(e){}$('#cc').textContent=qty()};
+const add=(k,n)=>{done=null;cart[k]=(cart[k]||0)+n;if(cart[k]<1)delete cart[k];save()};
+const tiers=s=>[[L("General admission","Általános belépő"),s.p],[L("VIP: early entry + poster","VIP: korai belépés + poszter"),Math.round(s.p*2.4/5)*5]];
+const info=k=>{const[p,i,j]=k.split(':');if(p=='m'){const m=M[i];return{n:L(m[0],m[3]),s:'OD merch',p:m[1]}}const s=S[i],t=tiers(s)[j];return{n:`${s.c}: ${t[0]}`,s:fd(s,{day:'numeric',month:'long',year:'numeric'})+' / '+s.v,p:t[1],tk:1}};
+Object.keys(cart).forEach(k=>{try{info(k);if(!(cart[k]>0))throw 0}catch(e){delete cart[k]}});
+const calc=()=>{let sub=0,ship=0;for(const k in cart){const f=info(k);sub+=f.p*cart[k];if(!f.tk)ship=6}return{sub,ship,tot:sub+ship}};
+const lines=()=>Object.keys(cart).map(k=>{const f=info(k);return`<div class="tot"><span>${cart[k]}× ${f.n}</span><span>$${f.p*cart[k]}</span></div>`}).join('');
+$('#mg').onclick=e=>{const b=e.target.closest('.add');if(!b)return;add(b.dataset.k,1);b.textContent=L('Added ✓','Hozzáadva ✓');setTimeout(()=>b.textContent=L('Add to cart','Kosárba'),1000);toast(`${esc(info(b.dataset.k).n)} ${L('added to cart','a kosárban')} <a href="#cart">${L('View cart','Kosár megnyitása')}</a>`)};
+const renderCart=()=>{const ks=Object.keys(cart),c=calc();
+$('#ct').innerHTML=`<div class="sh"><h2>${L('Cart','Kosár')}</h2><p class="mic">${qty()} ${L('items','tétel')}</p></div>`+(ks.length?ks.map(k=>{const f=info(k);return`<div class="ci"><div><h3>${f.n}</h3><p class="mic">${f.s}</p></div><div class="q"><button data-k="${k}" data-d="-1" aria-label="${L('Less','Kevesebb')}">−</button><span>${cart[k]}</span><button data-k="${k}" data-d="1" aria-label="${L('More','Több')}">+</button></div><b>$${f.p*cart[k]}</b><button class="x" data-k="${k}" data-d="0" aria-label="${L('Remove','Eltávolítás')}">×</button></div>`}).join('')+`<div class="sum"><div class="tot g"><span>${L('Subtotal','Részösszeg')}</span><span>$${c.sub}</span></div><p class="mic">${L('Shipping is added at checkout.','A szállítási díj a fizetésnél jelenik meg.')}</p><div class="cta" style="margin-top:18px"><a class="b" href="#checkout">${L('Checkout','Fizetés')}</a><a class="b o" href="#merch">${L('Keep shopping','Vásárlás folytatása')}</a></div></div>`:`<p class="big">${L('Your cart is empty.','A kosarad üres.')}</p><div class="cta" style="margin-top:24px"><a class="b" href="#merch">${L('Browse merch','Merch böngészése')}</a><a class="b o" href="#shows">${L('See shows','Koncertek')}</a></div>`)};
+$('#ct').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k,d=+b.dataset.d;if(d)add(k,d);else{delete cart[k];save()}renderCart()};
+/* checkout */
+/* card rules: digits only, 16 digits shown as 4 x 4, expiry as 00/00, CVC is 3 digits hidden behind dots */
+const FM={
+card:v=>v.replace(/\D/g,'').slice(0,16).replace(/(\d{4})(?=\d)/g,'$1 '),
+exp:(v,del)=>{let d=v.replace(/\D/g,'');if(d[0]>'1')d='0'+d;d=d.slice(0,4);return d.length>2||(d.length==2&&!del)?d.slice(0,2)+'/'+d.slice(2):d},
+cvc:v=>v.replace(/\D/g,'').slice(0,3)};
+const CK={
+card:v=>/^\d{4}( \d{4}){3}$/.test(v)?'':L('Card number must be exactly 16 digits (4 × 4).','A kártyaszám pontosan 16 számjegy legyen (4 × 4).'),
+exp:v=>{const m=/^(\d{2})\/(\d{2})$/.exec(v);if(!m)return L('Expiry must look like 00/00 (month / year).','A lejárat így nézzen ki: 00/00 (hónap / év).');if(m[1]<1||m[1]>12)return L('Month must be 01 to 12.','A hónap 01 és 12 között legyen.');const n=new Date();return (2000+ +m[2])*12+ +m[1]<n.getFullYear()*12+n.getMonth()+1?L('This card has expired.','A kártya lejárt.'):''},
+cvc:v=>/^\d{3}$/.test(v)?'':L('CVC must be exactly 3 digits.','A CVC pontosan 3 számjegy legyen.')};
+$('#co').addEventListener('beforeinput',e=>{if(FM[e.target.name]&&e.inputType=='insertText'&&/\D/.test(e.data||''))e.preventDefault()});
+$('#co').addEventListener('input',e=>{const i=e.target,k=i.name;if(!FM[k])return;i.value=FM[k](i.value,/^delete/.test(e.inputType||''));i.setCustomValidity(CK[k](i.value))});
+/* small helpers for delivery + tickets */
+const BR='OD - OverDose Record Label';
+const bd=n=>{const x=new Date();for(let k=0;k<n;){x.setDate(x.getDate()+1);if(x.getDay()%6)k++}return x};
+const fdt=x=>x.toLocaleDateString(lang==='hu'?'hu-HU':'en-GB',{weekday:'short',day:'numeric',month:'short'});
+const rnd=n=>Array.from({length:n},()=>Math.floor(Math.random()*10)).join('');
+const qr=t=>'https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=8&data='+encodeURIComponent(t);
+const mkTix=o=>{let n=0;const r=[];o.items.forEach(i=>{if(!i.tk)return;const[,e,j]=i.k.split(':'),s=S[e];for(let q=0;q<i.q;q++){n++;const code=o.id+'-T'+String(n).padStart(2,'0');r.push({code,s,vip:+j==1,tier:tiers(s)[j][0],qr:['OD',code,s.c,s.d,+j?'VIP':'GA'].join('|')})}});return r};
+/* email html: tables + inline styles only, so it looks right in Gmail / Outlook / Apple Mail */
+const ES={p:'margin:0 0 14px;font-size:15px;line-height:1.55',h:'margin:0 0 8px;font:700 26px/1.1 Arial,Helvetica,sans-serif;letter-spacing:-1px',k:'margin:24px 0 8px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#777'};
+const MB=(pre,body)=>`<div style="display:none;max-height:0;overflow:hidden">${esc(pre)}</div><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#ececec;padding:24px 10px"><tr><td align="center"><table role="presentation" width="560" cellpadding="0" cellspacing="0" style="width:100%;max-width:560px;background:#fff;border:1px solid #111;font-family:Arial,Helvetica,sans-serif;color:#111"><tr><td style="background:#111;color:#fff;padding:18px 24px"><b style="font-size:24px;letter-spacing:-1px">OD</b><span style="font-size:12px;letter-spacing:.08em;color:#bbb">&nbsp;&nbsp;OverDose Record Label</span></td></tr><tr><td style="padding:28px 24px">${body}</td></tr><tr><td style="padding:16px 24px;border-top:1px solid #ddd;font-size:12px;line-height:1.5;color:#777">${L('Demo store: no real payment was taken and nothing will really ship.','Demó bolt: nem történt valódi fizetés, és semmi nem kerül valóban postázásra.')}<br>© 2026 ${BR}</td></tr></table></td></tr></table>`;
+const IR=its=>its.map(i=>`<tr><td style="padding:8px 0;border-bottom:1px solid #eee;font-size:14px">${i.q}× ${esc(i.n)}</td><td align="right" style="padding:8px 0;border-bottom:1px solid #eee;font-size:14px;white-space:nowrap">$${i.p*i.q}</td></tr>`).join('');
+const trow=(a,b,g)=>`<tr><td style="padding:${g?'12px 0 0':'4px 0'};font-size:${g?16:14}px;${g?'font-weight:700;':''}">${a}</td><td align="right" style="padding:${g?'12px 0 0':'4px 0'};font-size:${g?16:14}px;${g?'font-weight:700;':''}">${b}</td></tr>`;
+const KV=(k,v)=>`<tr><td style="padding:3px 16px 3px 0;font-size:13px;color:#777;white-space:nowrap">${k}</td><td style="padding:3px 0;font-size:14px">${v}</td></tr>`;
+const rcptMail=d=>{const a=d.addr,hasM=d.items.some(i=>!i.tk),hasT=d.tix.length>0;
+return MB(L('Your order is confirmed','A rendelésed visszaigazolva')+' · '+d.id,
+`<h1 style="${ES.h}">${L('Thanks for your order, ','Köszönjük a rendelésed, ')}${esc(d.name.split(' ')[0])}.</h1>
+<p style="${ES.p}">${L('Your order is confirmed. Here is your receipt.','A rendelésed visszaigazoltuk. Itt a nyugtád.')}</p>
+<table role="presentation" cellpadding="0" cellspacing="0">${KV(L('Order no.','Rendelésszám'),'<b>'+d.id+'</b>')}${KV(L('Date','Dátum'),d.date)}${KV(L('Paid with','Fizetés'),L('Card ending ','Kártya, vége: ')+d.last4)}${KV(L('Status','Állapot'),L('Confirmed','Visszaigazolva'))}</table>
+<p style="${ES.k}">${L('Receipt','Nyugta')}</p>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0">${IR(d.items)}${trow(L('Subtotal','Részösszeg'),'$'+(d.total-d.ship))}${trow(L('Shipping','Szállítás'),d.ship?'$'+d.ship:L('Free','Ingyenes'))}${trow(L('Total','Összesen'),'$'+d.total,1)}</table>
+${hasM?`<p style="${ES.k}">${L('Delivery','Szállítás')}</p>
+<p style="${ES.p}"><b>${esc(d.name)}</b><br>${esc(a.addr)}<br>${esc(a.zip)} ${esc(a.city)}<br>${esc(a.country)}</p>
+<table role="presentation" cellpadding="0" cellspacing="0">${KV(L('Ships by','Postázás'),fdt(d.shipBy))}${KV(L('Estimated delivery','Várható kézbesítés'),fdt(d.eta[0])+' – '+fdt(d.eta[1]))}${KV(L('Carrier','Szállító'),'OD Express')}${KV(L('Tracking no.','Követési szám'),'<b>'+d.track+'</b>')}</table>
+<p style="${ES.p};margin-top:14px;color:#555">${L('Tracking goes live once your parcel is handed to the carrier.','A követés akkor indul, amikor a csomag a futárhoz kerül.')}</p>`:''}
+${hasT?`<p style="${ES.k}">${L('Tickets','Jegyek')}</p><p style="${ES.p}">${L('Your e-tickets with QR codes are in a separate email.','A QR-kódos e-jegyeid külön e-mailben érkeznek.')}</p>`:''}`)};
+const tktMail=d=>{const tix=d.tix,evs=[...new Set(tix.map(t=>S.indexOf(t.s)))],ti=d.items.filter(i=>i.tk),sum=ti.reduce((a,i)=>a+i.p*i.q,0);
+return MB(L('Your e-tickets are ready','Az e-jegyeid elkészültek')+' · '+d.id,
+`<h1 style="${ES.h}">${L('Your tickets are here.','Megérkeztek a jegyeid.')}</h1>
+<p style="${ES.p}">${L('Hi','Szia')} ${esc(d.name.split(' ')[0])}, ${L('show the QR code at the door and you are in. One scan per ticket.','mutasd meg a QR-kódot a bejáratnál, és már bent is vagy. Jegyenként egy beolvasás.')}</p>
+${evs.map(ei=>{const s=S[ei];return`<p style="${ES.k}">${fd(s,{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</p>
+<p style="margin:0 0 4px;font:700 20px/1.2 Arial,Helvetica,sans-serif">${s.c} · ${s.v}</p>
+<p style="${ES.p};color:#555">${L('Doors','Kapunyitás')} ${s.dr} · ${s.a?s.a+'+':L('All ages','Korhatár nélkül')} · ${s.u.join(', ')}</p>
+${tix.filter(t=>t.s===s).map(t=>`<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #111;margin:0 0 12px"><tr><td width="150" style="padding:10px"><img src="${qr(t.qr)}" width="130" height="130" alt="QR ${t.code}" style="display:block"></td><td style="padding:10px 14px;vertical-align:top"><b style="font-size:15px">${esc(t.tier)}</b><br><span style="font:600 13px Consolas,Menlo,monospace">${t.code}</span><br><span style="font-size:13px;color:#555">${esc(d.name)}</span></td></tr></table>`).join('')}`}).join('')}
+<p style="${ES.k}">${L('Good to know','Fontos tudnivalók')}</p>
+<ul style="margin:0;padding-left:18px;font-size:14px;line-height:1.7"><li>${L('Open this email at the door. Screenshots work, turn the screen brightness up.','Nyisd meg ezt az e-mailt a bejáratnál. A képernyőkép is jó, állítsd fényesre a kijelzőt.')}</li><li>${L('Every code works once. Do not share this email.','Minden kód egyszer használható. Ne oszd meg ezt az e-mailt.')}</li>${tix.some(t=>t.vip)?`<li>${L('VIP: use the early-entry line and pick up your poster at the merch table.','VIP: használd a korai belépők sorát, és vedd át a posztered a merch pultnál.')}</li>`:''}${evs.some(e=>S[e].a)?`<li>${L('Some dates are age restricted. Bring a photo ID.','Egyes időpontoknál korhatár van. Hozz magaddal fényképes igazolványt.')}</li>`:''}</ul>
+<p style="${ES.k}">${L('Order summary','Rendelés összegzése')}</p>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0">${IR(ti)}${trow(L('Tickets total','Jegyek összesen'),'$'+sum,1)}</table>
+<p style="${ES.p};margin-top:14px;color:#555">${L('Order no.','Rendelésszám')} <b>${d.id}</b> · ${d.date}</p>`)};
+/* send through EmailJS (see MAIL at the top of the script) */
+const sendMail=async(to,name,m)=>{if(!(MAIL.pub&&MAIL.svc&&MAIL.tpl))return'off';if(!window.emailjs)return'fail';try{await emailjs.send(MAIL.svc,MAIL.tpl,{to_email:to,to_name:name,subject:m.subject,html:m.html},{publicKey:MAIL.pub,limitRate:{throttle:0}});return'ok'}catch(e){console.warn('Email failed',e);return'fail'}};
+/* thank-you page */
+const thanks=d=>{const ST={wait:L('sending…','küldés…'),ok:L('sent ✓','elküldve ✓'),fail:L('could not send','nem sikerült'),off:L('not set up','nincs beállítva')},
+off=d.mails.some(m=>m.st=='off'),bad=d.mails.some(m=>m.st=='fail'),hasM=d.items.some(i=>!i.tk),a=d.addr;
+return`<div class="sh"><h2>${L('Thank you','Köszönjük')}</h2><p class="mic">${L('order','rendelés')} ${d.id}</p></div><div class="two"><div><p class="big">${L('Your order is in. Demo only: nothing was charged.','A rendelésed megérkezett. Csak demó: nem történt terhelés.')}</p><div class="cta" style="margin-top:24px"><a class="b" href="#home">${L('Back to home','Vissza a főoldalra')}</a>${me()?`<a class="b o" href="#account">${L('My orders','Rendeléseim')}</a>`:''}</div></div><div class="fm">${d.items.map(i=>`<div class="tot"><span>${i.q}× ${esc(i.n)}</span><span>$${i.p*i.q}</span></div>`).join('')}<div class="tot g"><span>${L('Total','Összesen')}</span><span>$${d.total}</span></div></div></div>
+<div class="two" style="margin-top:clamp(36px,5vw,64px)"><div class="fm"><p class="mic" style="margin-bottom:10px">${L('Emails to','E-mailek ide:')} ${esc(d.email)}</p>${d.mails.map(m=>`<div class="tot"><span>${m.label}</span><span>${ST[m.st]}</span></div>`).join('')}${off?`<p class="mic" style="margin-top:10px">${L('Email sending is not set up yet. Add your EmailJS keys to MAIL at the top of the script. Previews are below.','Az e-mail küldés még nincs beállítva. Add meg az EmailJS kulcsaidat a script tetején lévő MAIL-ben. Az előnézetek lent láthatók.')}</p>`:''}${bad?`<p class="mic" style="margin-top:10px">${L('The email could not be sent, but your order is saved and everything is shown on this page.','Az e-mailt nem sikerült elküldeni, de a rendelésed mentve van, és minden látható ezen az oldalon.')}</p>`:''}</div>
+${hasM?`<div class="fm"><p class="mic" style="margin-bottom:10px">${L('Delivery','Szállítás')}</p><p style="margin-bottom:10px"><b>${esc(d.name)}</b><br>${esc(a.addr)}<br>${esc(a.zip)} ${esc(a.city)}<br>${esc(a.country)}</p><div class="tot"><span>${L('Ships by','Postázás')}</span><span>${fdt(d.shipBy)}</span></div><div class="tot"><span>${L('Estimated delivery','Várható kézbesítés')}</span><span>${fdt(d.eta[0])} – ${fdt(d.eta[1])}</span></div><div class="tot"><span>${L('Tracking no.','Követési szám')}</span><span>${d.track}</span></div></div>`:''}</div>
+${d.tix.length?`<p class="mic" style="margin:clamp(36px,5vw,64px) 0 14px">${L('your tickets','jegyeid')}</p><div class="grid">${d.tix.map(t=>`<article class="card tkt"><div class="cv"><img src="${qr(t.qr)}" alt="QR ${t.code}"></div><div class="mic ct"><span>${esc(t.s.c)}</span><span>${sd(t.s)}</span></div><h3>${esc(t.tier)}</h3><p class="mic"><code>${t.code}</code><br>${esc(t.s.v)} · ${L('doors','kapunyitás')} ${t.s.dr}</p></article>`).join('')}</div>`:''}
+${off?d.mails.map(m=>`<details class="pv-m"><summary class="mic">${L('Preview email: ','Előnézet: ')}${m.label}</summary><iframe sandbox title="${esc(m.label)}" srcdoc="${esc(m.html)}"></iframe></details>`).join(''):''}`};
+const renderCheckout=()=>{const ks=Object.keys(cart),c=calc(),w=$('#co'),u=me();
+if(done){w.innerHTML=thanks(done);return}
+if(!ks.length){w.innerHTML=`<div class="sh"><h2>${L('Checkout','Fizetés')}</h2></div><p class="big">${L('Your cart is empty.','A kosarad üres.')}</p><div class="cta" style="margin-top:24px"><a class="b" href="#merch">${L('Browse merch','Merch böngészése')}</a></div>`;return}
+const f=(l,h,x='')=>`<label>${L(l,h)}<input required ${x}></label>`;
+w.innerHTML=`<div class="sh"><h2>${L('Checkout','Fizetés')}</h2><p class="mic">${L('demo checkout / no payment is taken','demó fizetés / nem történik valódi terhelés')}</p></div>
+<div class="two"><form id="cf">${f('Name','Név','name="name" autocomplete="name" value="'+esc(u?u.name:'')+'"')}${f('Email','E-mail','name="email" type="email" autocomplete="email" value="'+esc(u?u.email:'')+'"')}${c.ship?f('Address','Cím','name="addr" autocomplete="street-address"')+f('City','Város','name="city" autocomplete="address-level2"')+f('ZIP','Irányítószám','name="zip" autocomplete="postal-code"')+f('Country','Ország','name="country" autocomplete="country-name"'):''}${f('Card number','Kártyaszám','name="card" inputmode="numeric" maxlength="19" placeholder="0000 0000 0000 0000" autocomplete="off"')}<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">${f('Expiry','Lejárat','name="exp" inputmode="numeric" maxlength="5" placeholder="MM/YY" autocomplete="off"')}${f('CVC','CVC','name="cvc" type="password" inputmode="numeric" maxlength="3" placeholder="•••" autocomplete="off"')}</div><button class="b">${L('Place order','Rendelés leadása')} · $${c.tot}</button></form>
+<div class="fm"><p class="mic" style="margin-bottom:10px">${L('Order summary','Rendelés összegzése')}</p>${lines()}<div class="tot"><span>${L('Shipping','Szállítás')}</span><span>${c.ship?'$'+c.ship:L('Free','Ingyenes')}</span></div><div class="tot g"><span>${L('Total','Összesen')}</span><span>$${c.tot}</span></div></div></div>`};
+$('#co').onsubmit=async e=>{e.preventDefault();const form=e.target,f=new FormData(form),g=k=>String(f.get(k)||'').trim();
+/* last line of defence: re-check the card fields even if the browser let the form through */
+for(const k of['card','exp','cvc']){const m=CK[k](g(k));if(m){const i=form.elements[k];i.setCustomValidity(m);i.reportValidity();return}}
+const c=calc(),items=Object.keys(cart).map(k=>{const x=info(k);return{n:x.n,q:cart[k],p:x.p,k,tk:x.tk?1:0}}),
+o={id:'OD-'+Math.random().toString(36).slice(2,8).toUpperCase(),date:new Date().toISOString().slice(0,10),name:g('name'),email:g('email').toLowerCase(),items,ship:c.ship,total:c.tot};
+const os=ld('od-orders',[]);os.push(o);sv('od-orders',os);
+/* the card number, expiry and CVC are never saved or emailed. Only the last 4 digits go on the receipt. */
+const d={...o,addr:{addr:g('addr'),city:g('city'),zip:g('zip'),country:g('country')},last4:g('card').slice(-4),track:'OD'+rnd(10),shipBy:bd(2),eta:[bd(5),bd(8)],tix:mkTix(o),mails:[]};
+if(items.some(i=>!i.tk))d.mails.push({label:L('Receipt + delivery','Nyugta + szállítás'),subject:`${BR} · ${L('Order','Rendelés')} ${d.id}`,html:rcptMail(d),st:'wait'});
+if(d.tix.length)d.mails.push({label:L('E-tickets + QR codes','E-jegyek + QR-kódok'),subject:`${BR} · ${L('Your e-tickets','Az e-jegyeid')} ${d.id}`,html:tktMail(d),st:'wait'});
+done=d;cart={};save();renderCheckout();renderAccount();scrollTo({top:0,behavior:'auto'});
+for(const m of d.mails){m.st=await sendMail(d.email,d.name,m);if(done===d&&v=='checkout')renderCheckout()}};
+/* event page */
+const renderEvent=()=>{const s=S[evi],ok=s.s=='tickets';
+$('#ev').innerHTML=`<a class="mic bk" href="#shows">← ${L('All shows','Összes koncert')}</a>
+<div class="two"><div><p class="mic">${fd(s,{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</p><h2 style="margin-top:14px">${s.c}</h2><p class="big">${s.v}</p><p style="margin-top:18px;max-width:52ch">${L(...s.x)}</p>
+<div class="facts"><div><span class="mic">${L('Doors','Kapunyitás')}</span><b>${s.dr}</b></div><div><span class="mic">${L('Age','Korhatár')}</span><b>${s.a?s.a+'+':L('All ages','Korhatár nélkül')}</b></div><div><span class="mic">${L('Venue','Helyszín')}</span><b>${s.v}</b></div></div>
+<p class="mic">${L('Line-up','Fellépők')}</p>${s.u.map(a=>`<span class="tag">${a}</span>`).join('')}<p style="margin-top:22px"><a class="b o" target="_blank" rel="noopener" href="${gcal(s)}">${L('Add to calendar','Naptárba')}</a></p></div>
+<div class="fm">${ok?`<p class="mic">${L('Tickets','Jegyek')}</p>`+tiers(s).map((t,j)=>`<div class="tier"><div><b>${t[0]}</b><p class="mic">$${t[1]}</p></div><input type="number" min="0" max="8" value="${j?0:1}" data-j="${j}" aria-label="${L('Quantity','Mennyiség')}"></div>`).join('')+`<button class="b" id="addt" style="margin-top:18px">${L('Add to cart','Kosárba')}</button><p class="mic" style="margin-top:12px">${L('Max 8 per type. E-tickets arrive by email.','Típusonként legfeljebb 8 db. A jegyek e-mailben érkeznek.')}</p>`:s.s=='waitlist'?`<p class="mic">${L('Waitlist','Várólista')}</p><p style="margin:8px 0 14px">${L('Leave your email and we will write if tickets return.','Add meg az e-mail címed, és írunk, ha újra lesz jegy.')}</p><form id="wl"><label>${L('Email','E-mail')}<input type="email" required></label><button class="b">${L('Join waitlist','Feliratkozás')}</button></form><p id="wm" class="mic" style="margin-top:14px" aria-live="polite"></p>`:`<p class="big" style="margin:0">${L('Sold out. Check the other dates.','Elfogyott. Nézd meg a többi időpontot.')}</p>`}</div></div>`};
+$('#ev').onclick=e=>{if(!e.target.closest('#addt'))return;let n=0;$$('#ev [data-j]').forEach(i=>{const q=Math.max(0,Math.min(8,Math.floor(+i.value)||0));if(q){add(`t:${evi}:${i.dataset.j}`,q);n+=q}});if(n)location.hash='#cart'};
+$('#ev').onsubmit=e=>{e.preventDefault();$('#wm').textContent=L('You are on the waitlist. Demo only: nothing was sent or saved.','Felkerültél a várólistára. Csak demó: semmi sem lett elküldve vagy mentve.');e.target.reset()};
+/* full re-render (used at start and on language switch) */
+const obs=()=>$$('.rv:not(.in)').forEach(el=>io.observe(el));
+const render=()=>{document.documentElement.lang=lang;$('#lang').textContent=lang=='hu'?'EN':'HU';renderMusic();renderArtists();renderExtras();renderMerch();renderShows();renderEvent();renderCart();renderCheckout();renderAccount();walk();setTitle();ui();save();act&&mv(act);obs()};
+$('#lang').onclick=()=>{lang=lang=='hu'?'en':'hu';try{localStorage.setItem('od-lang',lang)}catch(e){}render()};
+/* audio engine */
+let ac,mg,vol=.7,ti=0,st=0,nx=0,tm=null,pl=false;
+const V=()=>{if(mg)mg.gain.value=vol*vol*.9};
+const kick=t=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(40,t+.12);g.gain.setValueAtTime(1,t);g.gain.exponentialRampToValueAtTime(.001,t+.35);o.connect(g).connect(mg);o.start(t);o.stop(t+.4)};
+const nz=(t,d,f,v)=>{const b=ac.createBuffer(1,ac.sampleRate*d,ac.sampleRate),x=b.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=Math.random()*2-1;const s=ac.createBufferSource(),fl=ac.createBiquadFilter(),g=ac.createGain();s.buffer=b;fl.type='highpass';fl.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);s.connect(fl).connect(g).connect(mg);s.start(t)};
+const tone=(t,m,d,w,v)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=w;o.frequency.value=440*2**((m-69)/12);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(mg);o.start(t);o.stop(t+d)};
+const tick=()=>{const T=TR[ti],sd=60/T.bpm/4;while(nx<ac.currentTime+.15){const i=st%16,t=nx+(i%2?(T.sw||0)*sd:0);if(T.k[i]=='x')kick(t);if(T.s[i]=='x')nz(t,.16,1200,.6);if(T.h[i]=='x')nz(t,.04,7000,.2);if(T.m[i])tone(t,T.m[i],sd*T.l,T.w,T.v);nx+=sd;st++}};
+const ui=()=>{const T=TR[ti];$('#pt').textContent=T.n;$('#ps').textContent=`${T.a} / ${T.g} / ${T.bpm} bpm`;$('#pp path').setAttribute('d',pl?'M8 5v14M16 5v14':'M8 5v14l11-7z');$('#pp').setAttribute('aria-label',pl?L('Pause','Szünet'):L('Play','Lejátszás'));$('#pbar').classList.toggle('on',pl);$$('#rg .play,#ag .play').forEach(b=>{const on=pl&&+b.dataset.i===ti;b.parentNode.classList.toggle('pl',on);b.textContent=on?'❚❚':'▶'})};
+const play=async()=>{if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();mg=ac.createGain();mg.connect(ac.createDynamicsCompressor()).connect(ac.destination);V()}await ac.resume();if(pl)return;pl=true;nx=ac.currentTime+.05;tm=setInterval(tick,25);ui()};
+const pause=()=>{pl=false;clearInterval(tm);ui()};
+const cue=i=>{ti=(i+TR.length)%TR.length;st=0;if(ac)nx=ac.currentTime+.05;ui();if(!pl)play()};
+$('#pp').onclick=()=>pl?pause():play();
+$('#pv').onclick=()=>cue(ti-1);$('#pn').onclick=()=>cue(ti+1);
+$('#ps2').onclick=()=>{pause();st=0;$('.trk b').style.width='0'};
+$('#vol').oninput=e=>{vol=e.target.value/100;V()};
+$('#rg').onclick=$('#ag').onclick=e=>{const b=e.target.closest('.play');if(!b)return;const i=+b.dataset.i;pl&&i===ti?pause():cue(i)};
+/* hero bits */
+$$('.h1 span').forEach((s,i)=>s.style.setProperty('--i',i));
+$('#eq').innerHTML=Array.from({length:64},()=>`<i style="--t:${(.5+Math.random()*.9).toFixed(2)}s;--d:-${(Math.random()*1.4).toFixed(2)}s"></i>`).join('');
+$('#mq').innerHTML=$('#mq').innerHTML.repeat(2);
+/* pages (hash routing), nav pill, menu */
+const nav=$('.nav'),links=$$('.links a'),pill=$('.pill'),R=['home','music','artists','shows','merch','account','cart','checkout'];let act=null,v='home';
+const mv=a=>{pill.style.width=a.offsetWidth+'px';pill.style.transform=`translateX(${a.offsetLeft}px)`;pill.style.opacity=1};
+const setTitle=()=>{const T={music:["Music","Zene"],artists:["Artists","Előadók"],shows:["Shows","Koncertek"],event:["Show","Koncert"],merch:["Merch","Merch"],account:["Account","Fiók"],cart:["Cart","Kosár"],checkout:["Checkout","Fizetés"]};document.title=(T[v]?L(...T[v])+' | ':'')+'OD - OverDose Record Label'};
+const route=()=>{const h0=location.hash.slice(1),h=h0=='roster'?'music':h0,m=/^event-(\d+)$/.exec(h);v=m&&S[+m[1]]?'event':R.includes(h)?h:'home';if(v=='event')evi=+m[1];if(v!='checkout')done=null;$$('.pg').forEach(p=>p.hidden=p.id!=='v-'+v);act=links.find(a=>a.hash==='#'+(v=='event'?'shows':v));links.forEach(a=>a.classList.toggle('on',a===act));act?mv(act):pill.style.opacity=0;if(v=='event')renderEvent();if(v=='cart')renderCart();if(v=='checkout')renderCheckout();if(v=='account')renderAccount();nav.classList.remove('open');$('#bg').setAttribute('aria-expanded','false');document.body.style.overflow='';setTitle();scrollTo({top:0,behavior:'auto'})};
+addEventListener('hashchange',route);route();
+links.forEach(a=>a.onmouseenter=a.onfocus=()=>mv(a));
+$('.links').onmouseleave=()=>act&&mv(act);
+addEventListener('resize',()=>act&&mv(act));
+$('#bg').onclick=()=>{const o=nav.classList.toggle('open');$('#bg').setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''};
+$('#up').onclick=()=>scrollTo({top:0,behavior:'smooth'});
+/* account */
+/* accounts + orders: saved as plain text in localStorage (no database yet) */
+const MEM={};
+const ld=(k,d)=>{try{const r=localStorage.getItem(k);return r?JSON.parse(r):(MEM[k]??d)}catch(e){return MEM[k]??d}};
+const sv=(k,x)=>{MEM[k]=x;try{localStorage.setItem(k,JSON.stringify(x))}catch(e){}};
+const users=()=>ld('od-users',[]),me=()=>{const e=ld('od-session',null);return users().find(u=>u.email===e)||null};
+let atab=0;
+const renderAccount=()=>{const u=me(),os=u?ld('od-orders',[]).filter(x=>x.email===u.email).reverse():[];
+const nt=`<p class="mic" style="margin-top:10px">${L('Demo accounts are saved in plain text, in this browser only.','A demó fiókok egyszerű szövegként, csak ebben a böngészőben tárolódnak.')}</p>`;
+$('#ac').innerHTML=u?`<div><p class="mic">${L('members','tagok')}</p><h2 style="margin-top:14px">${L('Hey,','Szia,')}<br>${esc(u.name)}</h2><p class="big">${L('You are in. Early tickets and merch drops land here first.','Bent vagy. A korai jegyek és merch dropok itt jelennek meg először.')}</p><button class="b o" id="lo" type="button" style="margin-top:24px">${L('Log out','Kijelentkezés')}</button></div>
+<div class="fm"><p class="mic">${L('your details','adataid')}</p><p style="margin-top:6px"><b>${esc(u.name)}</b><br>${esc(u.email)}</p><p class="mic">${L('member since','tag ekkortól')} ${u.since}</p><p class="mic" style="margin:22px 0 8px">${L('your orders','rendeléseid')}</p>${os.length?os.map(x=>`<div class="tot"><span>${x.id} / ${x.date}<br><span class="mic">${x.items.map(i=>i.q+'× '+esc(i.n)).join(', ')}</span></span><span>$${x.total}</span></div>`).join(''):`<p>${L('No orders yet.','Még nincs rendelésed.')}</p>`}</div>`
+:`<div><p class="mic">${L('members','tagok')}</p><h2 style="margin-top:14px">${L('Join the','Csatlakozz a')}<br>${L('collective','kollektívához')}</h2><p class="big">${L('Members get early tickets, merch drops and a direct line to send us demos.','A tagok korai jegyeket, merch dropokat és közvetlen csatornát kapnak demók küldéséhez.')}</p></div>
+<div class="fm"><div class="tabs"><button id="t1" type="button" class="${atab?'':'on'}">${L('Log in','Belépés')}</button><button id="t2" type="button" class="${atab?'on':''}">${L('Register','Regisztráció')}</button></div>
+${atab?`<form id="fr"><label>${L('Name','Név')}<input name="name" required autocomplete="name"></label><label>${L('Email','E-mail')}<input name="email" type="email" required autocomplete="email"></label><label>${L('Password','Jelszó')}<input name="pass" type="password" required minlength="6" autocomplete="new-password"></label><button class="b">${L('Create account','Fiók létrehozása')}</button></form>`:`<form id="fl"><label>${L('Email','E-mail')}<input name="email" type="email" required autocomplete="email"></label><label>${L('Password','Jelszó')}<input name="pass" type="password" required autocomplete="current-password"></label><button class="b">${L('Log in','Belépés')}</button></form>`}
+<p id="msg" class="mic" style="margin-top:14px" aria-live="polite"></p>${nt}</div>`};
+$('#ac').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id=='t1'||b.id=='t2'){atab=b.id=='t2'?1:0;renderAccount()}if(b.id=='lo'){sv('od-session',null);atab=0;renderAccount();renderCheckout()}};
+$('#ac').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target),em=String(f.get('email')).trim().toLowerCase(),pw=String(f.get('pass')),us=users(),m=$('#msg');
+if(e.target.id=='fr'){if(us.some(u=>u.email==em)){m.textContent=L('That email already has an account. Log in instead.','Ezzel az e-mail címmel már van fiók. Lépj be inkább.');return}us.push({name:String(f.get('name')).trim(),email:em,pass:pw,since:new Date().toISOString().slice(0,10)});sv('od-users',us)}
+else if(!us.some(u=>u.email==em&&u.pass==pw)){m.textContent=L('Wrong email or password.','Hibás e-mail vagy jelszó.');return}
+sv('od-session',em);atab=0;renderAccount();renderCheckout()};
+/* reveal + counters + parallax */
+const count=el=>{const n=+el.dataset.n,t0=performance.now();(function f(t){const p=Math.min((t-t0)/1400,1);el.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0)};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);if(e.target.dataset.n)count(e.target)}}),{threshold:.15});
+$$('.rv,[data-n]').forEach(el=>io.observe(el));
+const fl=$$('.fl'),tb=$('.trk b');let mx=0,my=0,px=0,py=0,sy=0;
+addEventListener('scroll',()=>sy=scrollY,{passive:true});
+addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+(function loop(){px+=(mx-px)*.07;py+=(my-py)*.07;fl.forEach(f=>{const d=+f.dataset.d;f.style.transform=`translate(${px*d*2}px,${py*d*2-sy*d/120}px)`});if(pl)tb.style.width=(st%64)/64*100+'%';requestAnimationFrame(loop)})();
+render();
+</script>
+</body>
+</html>
